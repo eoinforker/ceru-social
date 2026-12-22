@@ -1,14 +1,23 @@
 <!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../kit.css"><link rel="stylesheet" href="../ui.css">
 <style>
-  .head { width: 600px; } .head p { color: #e6e0ff; width: 520px; }
-  .shot { left: 640px; top: 330px; width: 1100px; height: 700px; border-radius: 28px; }
-  .shot img { width: 1880px; left: -386px; top: -128px; }
-  .otter { width: 330px; left: 1010px; top: 40px; }
-  .tall .head { width: auto; } .tall .head p { width: 880px; } .tall .shot { left: 68px; top: 830px; width: 1100px; height: 700px; } .tall .otter { left: 560px; top: 540px; } .tall .sign-off { display: none; }
+  .head { width: 600px; } .head p { color: #dcd6ff; width: 520px; }
+  .ui { --u: 2.2px; right: 76px; top: 268px; width: 850px; }
+  .panel { position: relative; padding: calc(13 * var(--u)); display: grid; gap: calc(12 * var(--u)); }
+  .bubble { justify-self: end; } .who { display: flex; align-items: center; gap: calc(8 * var(--u)); }
+  ol { display: grid; gap: calc(7 * var(--u)); padding-left: calc(18 * var(--u)); } b { font-weight: 600; }
+  .otter { position: absolute; width: 330px; right: 90px; bottom: 100%; margin-bottom: -26px; }
+  .tall .head { width: auto; } .tall .head p { width: 610px; } .tall .ui { --u: 2.55px; right: 68px; left: 68px; width: auto; top: 588px; } .tall .otter { width: 290px; right: 30px; margin-bottom: -22px; } .tall .sign-off { display: none; }
+  .tall .panel { padding-bottom: calc(60 * var(--u)); }
 </style>
 <div class="fill" id="w"></div>
-<img class="otter art" src="../assets/animals/J1.webp">
-<div class="shot"><img src="../assets/screens/app-bots.webp"></div>
 <div class="head"><h1>Give the repeat work to a bot.</h1><p>It has a name, a memory and a schedule. It runs on your computer and asks when it needs you.</p></div>
+<div class="ui light"><img class="otter art" src="../assets/animals/J1.webp"><div class="panel">
+  <div class="bubble">Go through the new bugs every morning. Fix the small ones and tell me about the rest.</div>
+  <div class="who"><span class="face" style="--u:1.7px"><img src="../assets/animals/J1.webp"></span><b>Bug triage</b></div>
+  <div>Three new bugs overnight. One needs you.</div>
+  <ol><li><b>Checkout button does nothing on the first tap.</b> I reproduced it and started a fix.</li><li>Search shows old results after an edit.</li><li>A typo on the pricing page. Fixed, pull request open.</li></ol>
+  <div>Shall I ship the pricing fix?</div>
+</div></div>
 <div data-lockup class="sign-off"></div><div class="grain"></div>
-<script src="../kit.js"></script><script>window.ready = K.fonts().then(() => K.relief(document.getElementById("w"), { tone: "dusk", text: "every morning", size: 250, lamp: [0.75, -0.05], height: .8, ambient: .55 }));</script>
+<script src="../kit.js"></script>
+<script>window.ready = K.fonts().then(() => K.relief(document.getElementById("w"), { tone: "dusk", size: 230, lamp: [0.65, 0], height: .6, ambient: .56 }));</script>

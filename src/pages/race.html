@@ -26,7 +26,7 @@ const el = document.getElementById("t"); el.setAttribute("viewBox", `0 0 ${W} ${
 // The clip: all three run on from the left, split, and leave past the flag. Frame 0 is mid race so the loop has no empty start.
 const runners = [...el.querySelectorAll(".runner")], roads = lanes.map(([, k]) => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", track(k).replace("M-60", "M-700") + ` H${W + 200}`); return p; });
 // Where each starts behind the left edge, when it is gone past the right one, and how much it speeds up on the way.
-const pace = [[-150, .93, 1.0], [-385, .97, 1.12], [-620, .87, 1.22]];
+const pace = [[-150, .93, 1.0], [-385, .97, 1.12], [-610, .88, 1.4]];
 window.seek = (t) => {
   const time = (t + .56) % 1;
   lanes.forEach(([, k, , x], i) => {
