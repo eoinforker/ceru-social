@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../kit.css">
+<style>
+  body { color: var(--ink); } .copy { position: absolute; right: 70px; top: 64px; text-align: right; } h1 { font-size: 76px; } p { margin-top: 14px; font-size: 26px; color: #57502f; color: #5b5443; }
+  .crew img { position: absolute; bottom: -14px; width: 158px; filter: drop-shadow(0 10px 10px rgba(80,60,20,.35)); }
+</style>
+<div class="fill" id="w"></div><div class="copy"><h1>Building Ceruden, in the open.</h1><p>All your coding agents, working at once. ceruden.com</p></div><div class="crew" id="c"></div>
+<script src="../kit.js"></script>
+<script>
+document.getElementById("c").innerHTML = ["S2","E1","R3","T1"].map((id, i) => `<img src="${K.animal(id)}" style="right:${70 + (3 - i) * 172}px">`).join("");
+window.ready = K.fonts().then(() => K.relief(document.getElementById("w"), { tone: "cream", size: 200, lamp: [0.25, -0.4], height: .4, ambient: .62, depth: 1.4 }));
+</script>

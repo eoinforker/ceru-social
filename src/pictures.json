@@ -28,5 +28,12 @@
   "images/features/12-icons-1600x900.png": ["icons", 1600, 900],
   "images/features/12-icons-1080x1350.png": ["icons", 1080, 1350],
   "images/features/13-design-board-1600x900.png": ["design-board", 1600, 900],
-  "images/features/13-design-board-1080x1350.png": ["design-board", 1080, 1350]
+  "images/features/13-design-board-1080x1350.png": ["design-board", 1080, 1350],
+  "images/company/avatar-800.png": ["avatar", 800, 800],
+  "images/company/x-header-1500x500.png": ["facade", 1500, 500, "x"],
+  "images/company/linkedin-cover-1128x191.png": ["facade", 1128, 191, "linkedin"],
+  "images/company/youtube-2560x1440.png": ["facade", 2560, 1440, "youtube"],
+  "images/company/github-social-1280x640.png": ["hero-building", 1280, 640, "github"],
+  "images/personal/x-header-1500x500.png": ["personal", 1500, 500],
+  "images/personal/linkedin-cover-1584x396.png": ["personal", 1584, 396]
 }

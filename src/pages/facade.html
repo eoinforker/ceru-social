@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../kit.css">
+<style>
+  .win { position: absolute; border-radius: 9% 9% 2% 2% / 9% 9% 2% 2%; box-shadow: 0 0 0 calc(var(--w) * .042) #0b1f2d, 0 0 0 calc(var(--w) * .055) rgba(160,220,250,.14), 0 0 calc(var(--w) * .4) var(--g); background: linear-gradient(var(--a), var(--b)); }
+  .in { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+  .in::before { content: ""; position: absolute; left: -25%; top: -40%; width: 150%; height: 120%; background: radial-gradient(closest-side, rgba(255,255,255,.6), transparent); }
+  .in::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 calc(var(--w) * .07) calc(var(--w) * .1) rgba(3,12,20,.4); }
+  .in img { position: absolute; left: 2%; bottom: -7.5%; width: 96%; filter: drop-shadow(0 4px 5px rgba(3,12,20,.4)); }
+  .sill { position: absolute; left: -10%; right: -10%; bottom: -9%; height: 9%; border-radius: 3px; background: linear-gradient(#5c93ae, #1c4356 30%, #0e2a3a); box-shadow: 0 8px 12px rgba(0,0,0,.45); }
+  .off .in::before { display: none; } .off { background: linear-gradient(160deg, #14384f, #0a1c29 55%); }
+  .copy { position: absolute; } .copy h1 { white-space: nowrap; }
+  .neon { font-family: var(--display); color: #fff; line-height: 1; text-shadow: 0 0 6px #bfeaff, 0 0 22px #3bbcf5, 0 0 60px #17a0df, 0 0 130px #17a0df; }
+</style>
+<div class="fill" id="wall"></div><div id="wins"></div><div class="copy" id="copy"></div><div class="grain"></div>
+<script src="../kit.js"></script>
+<script>
+const LIT = [["#ffe2a0","#eda63c"],["#bfe9fc","#3aa5da"],["#ffc5a3","#dd6a35"],["#d8cfff","#8573e6"],["#bcedcd","#3cae70"],["#ffd0dc","#d45a80"]];
+const ids = ["S2","R3","J1","T1","Q1","","P3","L2","K2","G1","M1","A1","O1","I1","","D1","H2","B1","F1","N1","E1"];
+let n = 0;
+const win = (x, y, w, h = w * 1.06) => { const id = ids[n % ids.length], [a, b] = LIT[(n * 5 + 2 * Math.floor(n / 6)) % 6]; n += 1; return `<div class="win ${id ? "" : "off"}" style="--w:${w}px;--a:${a};--b:${b};--g:${id ? `${b}80` : "transparent"};left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="in">${id ? `<img src="${K.animal(id)}">` : ""}</div><div class="sill"></div></div>`; };
+const grid = (x, y, cols, rows, w, gx, gy, skip = () => false) => { let s = ""; for (let r = 0; r < rows; r += 1) { for (let c = 0; c < cols; c += 1) { if (!skip(c, r)) { s += win(x + c * (w + gx), y + r * (w * 1.06 + gy), w); } } } return s; };
+const what = location.search.slice(1), wins = document.getElementById("wins"), copy = document.getElementById("copy");
+let size = 150, lamp = [0.4, -0.2];
+if (what === "x") {
+  wins.innerHTML = grid(716, 46, 5, 3, 128, 26, 42);
+  copy.style = "left:64px;top:56px"; copy.innerHTML = '<div class="neon" style="font-size:62px">ceruden</div><h1 style="font-size:52px;margin-top:34px;line-height:1.04">All your coding agents,<br>working at once.</h1>'; size = 130; lamp = [0.2, -0.3];
+} else if (what === "linkedin") {
+  wins.innerHTML = grid(716, 34, 5, 1, 104, 22, 30);
+  copy.style = "left:232px;top:40px"; copy.innerHTML = '<div class="neon" style="font-size:36px">ceruden</div><h1 style="font-size:35px;margin-top:20px;line-height:1.06">All your coding agents,<br>working at once.</h1>'; size = 84; lamp = [0.3, -0.5];
+} else {
+  wins.innerHTML = grid(68, 62, 11, 6, 178, 47, 56, (c, r) => c > 1 && c < 9 && r > 1 && r < 4);
+  copy.style = "left:0;right:0;top:596px;text-align:center"; copy.innerHTML = '<div class="neon" style="font-size:124px">ceruden</div><h1 style="font-size:66px;margin-top:44px">All your coding agents, working at once.</h1>'; size = 210; lamp = [0.5, 0.4];
+}
+window.ready = K.fonts().then(() => K.relief(document.getElementById("wall"), { scale: 1.4, tone: [[0.03,0.1,0.15],[0.06,0.2,0.3],[0.2,0.55,0.75]], size, lamp, height: .8, falloff: 5 }));
+</script>
