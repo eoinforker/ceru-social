@@ -1,0 +1,5 @@
+{
+  "clips/lights-on-1600x900.mp4": ["hero-building", 1600, 900, 8],
+  "clips/crew-flip-1080x1080.mp4": ["crew-flip", 1080, 1080, 9],
+  "clips/race-1600x900.mp4": ["race", 1600, 900, 7]
+}
