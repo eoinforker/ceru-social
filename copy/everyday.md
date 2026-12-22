@@ -2,9 +2,39 @@
 
 One small thing per post. The first line says what it does. Then two sentences on how, and one picture.
 
-Each has two pictures: the post itself (`-1600x900`, `-1080x1350`) and `-where-1600x900`, which shows where to click. Use the second as a reply, or when someone asks.
+Most have two pictures: the post itself (`-1600x900`, `-1080x1350`) and `-where-1600x900`, which shows where to click. Use the second as a reply, or when someone asks.
 
 Every picture here is a clean redraw of that part of the app with made-up content. The mark says what has been checked so far. Try each one in the version people can download before you post it.
+
+## Undo a turn
+
+*Seen running. No picture yet, take one in the released app.*
+
+```x
+Agent took a wrong turn? Undo it.
+
+Every turn that changed files has an Undo button. It puts the chat and the files back to where they were, and your message goes back in the box to reword.
+```
+
+## Flip through versions
+
+*Seen running. No picture yet, take one in the released app.*
+
+```x
+Can't decide how a part of your page should look? Ask for three.
+
+Your agent writes them as real code. Flip through them on the page, press Use this, and it cleans up the rest.
+```
+
+## See every frame
+
+*Seen running. No picture yet, take one in the released app.*
+
+```x
+Agents check a page with a screenshot, so they never see it move.
+
+ceru frames stops an animation at each step and puts the moments in one picture. Now your agent can check the motion too.
+```
 
 ## Switch agents in the middle of a chat
 
