@@ -179,7 +179,7 @@ Where to click: Highlight the text, right-click, Add to chat, pick the agent. Th
 **`images/posts/usage`**
 
 ```alt
-A Usage panel showing Claude at 59%, opened from a small Used 59% label below it. The figure is made up. Text: How much of your plan is left?
+A Usage panel showing Claude at 59% and Codex at 32%, opened from a small Used strip with a bar for each. The figures are made up. Text: How much of your plan is left?
 ```
 
 **`images/posts/usage-where`**
