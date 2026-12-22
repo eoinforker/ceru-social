@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../kit.css"><link rel="stylesheet" href="../ui.css">
+<style>
+  body { background: radial-gradient(90% 100% at 78% 30%, #123146, #0b1a26 55%, #070c11); }
+  .head { width: 560px; } .head h1 { font-size: 96px; } .head p { color: #a9c6d6; width: 440px; }
+  .keys { position: absolute; left: 650px; top: -46px; display: grid; grid-template-columns: repeat(7, 132px); gap: 20px; transform: rotate(-6deg); transform-origin: 50% 50%; }
+  .k { width: 132px; height: 132px; border-radius: 34px; background: linear-gradient(#24343f, #18242d); display: grid; place-items: center; box-shadow: inset 0 2px 0 rgba(255,255,255,.16), inset 0 -5px 0 #101a21, 0 0 0 1px rgba(255,255,255,.05), 0 16px 24px rgba(0,0,0,.42); }
+  .k img { width: 62px; height: 62px; object-fit: contain; }
+  .k.me { background: linear-gradient(#36b6ee, #0f7db5); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), inset 0 -5px 0 #0b6291, 0 14px 22px rgba(10,60,90,.35); } .k.me svg { width: 82px; }
+  .tall .head { width: auto; } .tall .head h1 { font-size: 120px; } .tall .head p { width: 860px; } .tall .keys { left: -30px; top: 560px; grid-template-columns: repeat(8, 126px); gap: 18px; } .tall .sign-off { display: none; } .tall .k { width: 126px; height: 126px; }
+</style>
+<div class="keys" id="k"></div>
+<div class="head"><h1>Bring the agents you already pay for.</h1><p>39 set up and ready to pick. Anything else that runs in a terminal works too.</p></div><div data-lockup class="sign-off"></div>
+<script src="../kit.js"></script>
+<script>
+const A = "claude.svg codex.svg cursor.svg gemini.svg copilot.svg opencode.svg grok.svg amp.svg devin.svg pi.svg droid.svg kimi.svg goose.svg qwen.svg mistral.svg cline.svg kiro.svg deepseek.svg aider.svg crush.webp auggie.svg openclaw.svg hermes.svg muse.svg rovo.webp kilo.svg zcode.webp qoder.webp trae.svg minimax.svg mimo.svg codebuddy.svg commandcode.svg omp.svg ante.webp freebuff.webp autohand.svg prime.webp antigravity.svg".split(" ");
+// One order that keeps the best known in view, the Ceruden key near the middle.
+const spot = K.kind === "tall" ? 19 : 24, all = [...A]; all.splice(spot, 0, "me"); const fill = K.kind === "tall" ? 56 : 49;
+document.getElementById("k").innerHTML = Array.from({ length: fill }, (_, i) => all[i % all.length]).map((a) => a === "me" ? `<div class="k me">${K.mark("#fff")}</div>` : `<div class="k"><img src="${K.agent(a)}"></div>`).join("");
+</script>

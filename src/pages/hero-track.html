@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../kit.css">
+<style>
+  body { background: #f4f0e6; color: var(--ink); }
+  h1 { position: absolute; left: 76px; top: 60px; font-size: 138px; width: 1100px; }
+  .lockup { position: absolute; right: 76px; top: 76px; font-size: 32px; color: var(--ink); }
+  p { position: absolute; left: 80px; bottom: 56px; font-size: 27px; color: #4b555c; }
+</style>
+<svg class="fill" id="t" viewBox="0 0 1600 900"></svg>
+<h1>One bug.<br>Three agents.</h1><div data-lockup="#17a0df"></div><p>Each in its own copy of your repo. Keep the best fix.</p>
+<script src="../kit.js"></script>
+<script>
+// A git graph drawn as a race track: one line splits in three and comes back as one.
+const lane = [["#e2703a", 430, "S2", 1010], ["#17a0df", 570, "E1", 1250], ["#2f9e63", 710, "R3", 830]];
+let s = '<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#14181b" flood-opacity=".25"/></filter></defs>';
+s += lane.map(([c, y]) => `<path d="M-40 570 H260 C360 570 360 ${y} 480 ${y} H1290 C1400 ${y} 1400 570 1490 570 H1700" fill="none" stroke="${c}" stroke-width="112"/><path d="M-40 570 H260 C360 570 360 ${y} 480 ${y} H1290 C1400 ${y} 1400 570 1490 570 H1700" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-dasharray="26 22"/>`).join("");
+s += '<circle cx="150" cy="570" r="44" fill="#14181b"/><circle cx="150" cy="570" r="16" fill="#e2703a"/>';
+s += lane.map(([, y, id, x]) => `<image href="${K.animal(id)}" x="${x - 105}" y="${y - 140}" width="210" height="210" filter="url(#sh)"/>`).join("");
+document.getElementById("t").innerHTML = s;
+</script>

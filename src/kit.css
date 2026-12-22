@@ -1,0 +1,31 @@
+@font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2"); font-weight: 100 900; }
+@font-face { font-family: "Ani Display"; src: url("assets/fonts/AniDisplay.woff2"); }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/Newsreader.woff2"); font-weight: 200 800; }
+@font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Latin.woff2"); font-weight: 100 900; }
+:root {
+  --night: #0b0f13; --cream: #f4f0e6; --ink: #14181b; --sky: #17a0df; --deep: #0a547c; --ember: #e2703a; --leaf: #2f9e63; --dusk: #7a68e0;
+  --serif: "Newsreader", serif; --sans: "Geist", sans-serif; --display: "Ani Display", sans-serif; --mono: "Geist Mono", monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--night); color: var(--cream); font: 400 28px/1.4 var(--sans); -webkit-font-smoothing: antialiased; }
+img, svg, canvas { display: block; }
+.abs { position: absolute; }
+.fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+h1, h2 { font: 430 100px/0.96 var(--serif); letter-spacing: -0.035em; text-wrap: balance; }
+.lockup { display: inline-flex; align-items: center; gap: 0.42em; font: 400 40px/1 var(--display); color: var(--cream); }
+.lockup svg { width: 1.32em; height: 1.32em; }
+.shot { position: absolute; overflow: hidden; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 2px 4px rgba(4,16,26,.3), 0 18px 40px rgba(4,16,26,.34), 0 60px 120px rgba(4,16,26,.42); }
+.shot img { position: absolute; }
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.4'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Shared layout for the feature pictures */
+.head { position: absolute; left: 76px; top: 72px; z-index: 5; }
+.head h1 { font-size: 108px; }
+.head p { margin-top: 24px; font-size: 30px; line-height: 1.36; text-wrap: balance; }
+.sign-off { position: absolute; left: 76px; bottom: 58px; font-size: 30px; z-index: 5; }
+.tall .head { left: 68px; right: 68px; top: 68px; }
+.tall .head h1 { font-size: 124px; }
+.tall .head p { font-size: 35px; }
+.tall .sign-off { left: 68px; bottom: 60px; font-size: 33px; }
+.art { filter: drop-shadow(0 16px 18px rgba(4,16,26,.34)); position: absolute; }
+.dark-text { color: var(--ink); }

@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../kit.css">
+<style>
+  .crew { position: absolute; left: 0; right: 0; }
+  .crew img { position: absolute; }
+  h1 { position: absolute; left: 0; right: 0; top: 62px; text-align: center; font-size: 104px; }
+  .shot { left: 200px; top: 480px; width: 1200px; height: 750px; }
+  .shot img { width: 100%; }
+</style>
+<div class="fill" id="w"></div>
+<h1>All your coding agents,<br>working at once.</h1>
+<div class="crew" id="crew"></div>
+<div class="shot"><img src="../assets/screens/app-agents-dark.webp"></div>
+<script src="../kit.js"></script>
+<script>
+const ids = ["J1","S2","E1","R3","T1","N1","Q1"];
+document.getElementById("crew").innerHTML = ids.map((id, i) => `<img src="${K.animal(id)}" style="left:${226 + i * 165}px;top:${330 + (i % 2) * 14}px;width:178px">`).join("");
+window.ready = K.fonts().then(() => K.relief(document.getElementById("w"), { tone: "sky", size: 230, lamp: [0.7, 0.05], height: 0.8 }));
+</script>

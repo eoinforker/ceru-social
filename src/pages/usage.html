@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../kit.css"><link rel="stylesheet" href="../ui.css">
+<style>
+  .head h1 { font-size: 100px; } .head { width: 700px; } .head p { color: #cdeaf7; width: 560px; }
+  .ui { --u: 2.1px; right: 84px; bottom: 128px; width: calc(330 * var(--u)); }
+  .bar { flex: 1; height: calc(7 * var(--u)); border-radius: 99px; background: #2b3842; overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #17a0df, #57c7f7); } .bar.hot i { background: linear-gradient(90deg, #e2703a, #ff9a5c); }
+  .panel { position: relative; } .m { display: grid; grid-template-columns: calc(18 * var(--u)) calc(56 * var(--u)) calc(48 * var(--u)) 1fr calc(34 * var(--u)) calc(14 * var(--u)); align-items: center; gap: calc(9 * var(--u)); padding: calc(9 * var(--u)); } .m b { text-align: right; font-weight: 560; font-variant-numeric: tabular-nums; }
+  .cap { width: 240px; right: 60px; bottom: 100%; margin-bottom: -20px; }
+  .tall .head { width: auto; } .tall .head p { width: 860px; } .tall .ui { --u: 2.7px; right: auto; left: 68px; bottom: 170px; width: 944px; }  .tall .sign-off { bottom: 54px; }
+</style>
+<div class="fill" id="w"></div>
+<div class="head"><h1>Know before you hit the limit.</h1><p>How much of each plan is gone and when it resets, bottom left of the window.</p></div>
+<div class="ui"><img class="cap art" src="../assets/animals/N1.webp"><div class="panel">
+  <div class="row"><b style="font-weight:560">Usage</b></div><div class="rule"></div>
+  <div class="m"><img class="logo" src="../assets/agents/claude.svg"><span>Claude</span><span class="dim small">1h 59m</span><span class="bar"><i style="width:59%"></i></span><b>59%</b><svg class="dim" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+  <div class="m"><img class="logo" src="../assets/agents/codex.svg"><span>Codex</span><span class="dim small">3h 20m</span><span class="bar"><i style="width:32%"></i></span><b>32%</b><svg class="dim" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+  <div class="m"><img class="logo" src="../assets/agents/grok.svg"><span>Grok</span><span class="dim small">42m</span><span class="bar hot"><i style="width:84%"></i></span><b>84%</b><svg class="dim" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+  <div class="rule"></div><div class="row">Usage details &amp; history<svg class="end dim" viewBox="0 0 24 24" style="padding:0"><path d="m9 6 6 6-6 6"/></svg></div>
+</div></div>
+<div data-lockup class="sign-off"></div><div class="grain"></div>
+<script src="../kit.js"></script>
+<script>window.ready = K.fonts().then(() => K.relief(document.getElementById("w"), { tone: "sky", text: "59%", size: 420, lamp: [0.75, 0], height: .85, ambient: .5, lead: .9 }));</script>

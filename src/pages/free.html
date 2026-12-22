@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../kit.css"><link rel="stylesheet" href="../ui.css">
+<style>
+  body { color: #fff7ec; } .head { top: auto; bottom: 58px; } .head h1 { font-size: 74px; } .lockup.sign-off { left: auto; right: 76px; } .wide .head h1 { font-size: 84px; }
+  .tall .head h1 { font-size: 96px; } .tall .head { top: auto; bottom: 150px; } .tall .lockup.sign-off { left: 68px; right: auto; }
+</style>
+<div class="fill" id="w"></div>
+<div class="head"><h1>Free. The whole thing.</h1><p>No seats, no account, no limit on agents.</p></div><div data-lockup class="sign-off"></div>
+<script src="../kit.js"></script>
+<script>
+const tall = K.kind === "tall";
+window.ready = K.fonts().then(() => {
+  const size = tall ? 860 : 640;
+  K.relief(document.getElementById("w"), { tone: "ember", scale: 1.5, lamp: tall ? [0.75, 0] : [0.72, -0.05], bevel: 60, depth: 2.6, ambient: .42, falloff: 3.4,
+    draw: (x, stroke, S, w, h) => { x.font = `420 ${size * S}px Newsreader`; x.textAlign = "center"; const y = (tall ? 790 : 556) * S; stroke ? x.strokeText("$0", w / 2, y) : x.fillText("$0", w / 2, y); } });
+});
+</script>

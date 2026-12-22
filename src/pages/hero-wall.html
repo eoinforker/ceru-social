@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../kit.css">
+<style>.lockup { position: absolute; left: 60px; bottom: 48px; font-size: 32px; } p { position: absolute; right: 60px; bottom: 50px; font-size: 26px; } img { position: absolute; filter: drop-shadow(0 10px 12px rgba(3,20,32,.5)); }</style>
+<div class="fill" id="w"></div><div id="crew"></div>
+<div data-lockup></div><p>All your coding agents, working at once.</p>
+<script src="../kit.js"></script>
+<script>
+// Three big moulded words with the crew sitting on the letters.
+const rows = ["all at", "once"], size = 400;
+window.ready = K.fonts().then(() => {
+  const c = document.createElement("canvas").getContext("2d");
+  c.font = `${size}px "Ani Display"`;
+  K.relief(document.getElementById("w"), { tone: "ember", lamp: [0.8, 0.05], bevel: 34, depth: 2.4, ambient: 0.42,
+    draw: (x, stroke, S) => { x.font = `${size * S}px "Ani Display"`; rows.forEach((r, i) => { const a = 60 * S, b = (395 + i * 370) * S; stroke ? x.strokeText(r, a, b) : x.fillText(r, a, b); }); } });
+  document.getElementById("crew").innerHTML = [["R3",560,-46,170],["S2",120,-52,170],["E1",1240,300,190],["Q1",300,330,180],["J1",880,326,180]].map(([n, x, y, w]) => `<img src="${K.animal(n)}" style="left:${x}px;top:${y}px;width:${w}px">`).join("");
+});
+</script>

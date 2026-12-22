@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../kit.css">
+<style>
+  body { background: #050b12; --cols: 4; --w: 160px; --h: 172px; --gx: 28px; --gy: 42px; --sign: 74px; }
+  .sky { background: radial-gradient(90% 80% at 70% 8%, #2a86b8 0%, #115379 28%, #08293d 60%, #050f18 100%); }
+  .stars { position: absolute; inset: 0; }
+  .stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #dff3ff; }
+  .tower { position: absolute; right: 56px; top: 56px; width: calc(var(--cols) * var(--w) + (var(--cols) - 1) * var(--gx) + 96px); }
+  .sign { position: relative; z-index: 2; text-align: center; font: 400 var(--sign, 88px)/1 var(--display); color: #fff; text-shadow: 0 0 6px #bfeaff, 0 0 22px #3bbcf5, 0 0 60px #17a0df, 0 0 130px #17a0df; }
+  .legs { position: relative; height: 40px; margin: -2px 8% 0; background: repeating-linear-gradient(90deg, #0a1c29 0 7px, transparent 7px 92px); }
+  .legs::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 6px; background: #0a1c29; }
+  .block { position: relative; height: 1700px; border-radius: 8px 8px 0 0; box-shadow: -60px 20px 140px rgba(0,0,0,.5); }
+  .block::before { content: ""; position: absolute; z-index: 1; left: -12px; right: -12px; top: -10px; height: 24px; border-radius: 5px; background: linear-gradient(#3d7695, #133549); box-shadow: 0 10px 18px rgba(0,0,0,.45); }
+  .wall { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+  .grid { position: absolute; left: 48px; right: 48px; top: 56px; display: grid; grid-template-columns: repeat(var(--cols), var(--w)); gap: var(--gy) var(--gx); }
+  .win { position: relative; height: var(--h); border-radius: 12px 12px 3px 3px; box-shadow: 0 0 0 7px #0b1f2d, 0 0 0 9px rgba(160,220,250,.16), 0 0 70px 6px var(--g); background: linear-gradient(180deg, var(--a), var(--b)); }
+  .in { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+  .in::before { content: ""; position: absolute; left: -25%; top: -40%; width: 150%; height: 120%; background: radial-gradient(closest-side, rgba(255,255,255,.62), transparent); }
+  .in::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 12px 18px rgba(3,12,20,.4), inset 9px 0 14px rgba(3,12,20,.18), inset -4px 0 8px rgba(255,255,255,.12); }
+  .win img { position: absolute; left: 50%; bottom: calc(var(--w) * -0.075); width: calc(var(--w) * 0.97); transform: translateX(-50%); filter: drop-shadow(0 6px 8px rgba(3,12,20,.4)); }
+  .sill { position: absolute; left: -16px; right: -16px; bottom: -16px; height: 16px; border-radius: 3px; background: linear-gradient(#5c93ae, #1c4356 30%, #0e2a3a); box-shadow: 0 10px 14px rgba(0,0,0,.45); }
+  .off { box-shadow: 0 0 0 7px #0b1f2d, 0 0 0 9px rgba(160,220,250,.1); background: linear-gradient(160deg, #14384f, #0a1c29 55%); }
+  .off .in::before { left: -60%; top: -20%; width: 100%; height: 160%; transform: rotate(24deg); background: linear-gradient(90deg, transparent, rgba(150,210,240,.14), transparent); }
+  .doze img { filter: brightness(.5) saturate(.7); }
+  .blind i { position: absolute; left: 0; right: 0; top: 0; height: 38%; background: repeating-linear-gradient(rgba(255,250,238,.94) 0 9px, rgba(190,160,120,.75) 9px 11px); box-shadow: 0 3px 5px rgba(3,12,20,.35); }
+  .copy { position: absolute; left: 76px; bottom: 82px; width: 650px; }
+  h1 { font-size: 92px; }
+  p { margin-top: 28px; font-size: 27px; color: #b7dff2; }
+  .tall, .story { --none: 0; }
+  .tall body { --cols: 5; --w: 162px; --h: 168px; --sign: 92px; --gx: 24px; }
+  .tall .tower { left: 50%; right: auto; transform: translateX(-50%); top: 524px; }
+  .tall .copy { top: 64px; left: 72px; bottom: auto; width: 960px; } .tall h1 { font-size: 122px; }
+  .story body { --cols: 5; --w: 162px; --h: 172px; --sign: 92px; --gx: 24px; --gy: 44px; }
+  .story .tower { left: 50%; right: auto; transform: translateX(-50%); top: 800px; }
+  .story .copy { top: 250px; left: 72px; bottom: auto; width: 960px; } .story h1 { font-size: 136px; } .tall p { font-size: 31px; } .story p { font-size: 36px; }
+</style>
+<div class="fill sky"></div><div class="stars" id="stars"></div>
+<div class="tower"><div class="sign">ceruden</div><div class="legs"></div><div class="block"><div class="wall" id="wall"></div><div class="grid" id="grid"></div></div></div>
+<div class="copy"><h1>All your coding agents, working at once.</h1><p>Free and open source. Mac, Windows and Linux.</p></div>
+<div class="grain"></div>
+<script src="../kit.js"></script>
+<script>
+const LIT = { gold: ["#ffe2a0","#eda63c"], sky: ["#bfe9fc","#3aa5da"], ember: ["#ffc5a3","#dd6a35"], dusk: ["#d8cfff","#8573e6"], leaf: ["#bcedcd","#3cae70"], rose: ["#ffd0dc","#d45a80"] };
+const ROOMS = [["S2","gold"],["R3","rose","blind"],["J1","sky"],["T1","leaf"],["I1","ember"],
+  ["Q1","ember"],["A1","gold"],["","off"],["P3","dusk"],["L2","leaf"],
+  ["K2","dusk"],["N1","doze"],["M1","rose"],["G1","gold","blind"],["O1","sky"],
+  ["D1","leaf"],["H2","ember"],["B1","rose"],["","off"],["F1","gold"],
+  ["H1","rose"],["E1","gold"],["Q1","sky"],["S2","leaf"],["K2","ember"]];
+const FOUR = [["S2","gold"],["R3","rose","blind"],["J1","sky"],["T1","leaf"],["Q1","ember"],["","off"],["P3","dusk"],["L2","gold"],["K2","dusk"],["G1","gold","blind"],["M1","rose"],["N1","doze"],["D1","leaf"],["O1","sky"],["","off"],["I1","ember"]];
+document.getElementById("grid").innerHTML = (K.kind === "wide" ? FOUR : ROOMS).map(([id, light, extra]) => {
+  const [a, b] = LIT[light] || ["", ""];
+  return `<div class="win ${LIT[light] ? "" : "off"} ${light === "doze" ? "doze" : ""} ${extra || ""}" style="--a:${a};--b:${b};--g:${b}80"><div class="in">${extra ? "<i></i>" : ""}${id ? `<img src="${K.animal(id)}">` : ""}</div><div class="sill"></div></div>`;
+}).join("");
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+document.getElementById("stars").innerHTML = Array.from({ length: 70 }, () => `<i style="left:${rnd() * 100}%;top:${rnd() * 62}%;opacity:${0.12 + rnd() * 0.6};transform:scale(${0.4 + rnd() * 0.8})"></i>`).join("");
+window.ready = K.fonts().then(() => K.relief(document.getElementById("wall"), { scale: 1.2, tone: [[0.03,0.1,0.15],[0.06,0.2,0.3],[0.2,0.55,0.75]], size: 150, lamp: [0.5, -0.12], height: 0.8, falloff: 6 }));
+</script>

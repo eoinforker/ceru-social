@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../kit.css">
+<style>
+  body { background: #041019; }
+  .copy { position: absolute; left: 84px; top: 0; bottom: 0; width: 620px; display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: 104px; text-shadow: 0 2px 30px rgba(2,14,24,.5); }
+  .lockup { position: absolute; top: 72px; left: 0; font-size: 34px; }
+  .free { margin-top: 34px; font-size: 27px; color: #bfe3f4; }
+  .tall .copy, .story .copy { left: 72px; right: 60px; width: auto; top: auto; bottom: 80px; display: block; }
+  .tall .lockup, .story .lockup { position: static; margin-bottom: 30px; }
+  .tall h1 { font-size: 118px; } .story h1 { font-size: 132px; }
+  .story .copy { bottom: 300px; }
+</style>
+<svg id="den" class="fill"></svg>
+<div class="grain"></div>
+<div class="copy"><div data-lockup></div><h1>All your coding agents, working at once.</h1><p class="free">Free and open source. Mac, Windows and Linux.</p></div>
+<script src="../kit.js"></script>
+<script src="../den.js"></script>
+<script>
+const { W, H, kind } = K;
+const V = { wide: { x: 1130, y: 400, s: 5 }, tall: { x: 540, y: 390, s: 4.6 }, story: { x: 540, y: 680, s: 5.4 }, square: { x: 540, y: 420, s: 5 } }[kind];
+// [layer, id, left or right of the chin, size]
+const SEATS = {
+  wide: [[1,"L2",-17,118],[1,"K2",18,118],[2,"P3",-1,140],[3,"S2",-27,152],[3,"J1",25,156],[4,"G1",-2,166],[4,"D1",44,166],[4,"T1",-47,168],[5,"M1",66,184],[5,"R3",-70,184],[5,"Q1",30,176],[5,"N1",-32,176],[6,"I1",88,200]],
+  tall: [[1,"L2",-17,104],[1,"K2",18,104],[2,"P3",-1,124],[3,"S2",-26,134],[3,"J1",24,138],[4,"G1",-3,150],[4,"D1",42,142],[4,"H2",-45,142],[5,"T1",-33,168],[5,"M1",31,170],[6,"R3",-66,176],[6,"I1",70,176]],
+}[kind === "wide" ? "wide" : "tall"];
+den(document.getElementById("den"), { W, H, ...V, seats: SEATS });
+</script>

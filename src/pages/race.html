@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../kit.css"><link rel="stylesheet" href="../ui.css">
+<style>
+  body { background: #f4f0e6; color: var(--ink); }
+  .head p { color: #46525a; } .lockup { color: var(--ink); }
+</style>
+<svg class="fill" id="t"></svg>
+<div class="head"><h1>One bug.<br>Three agents.</h1><p>Each in its own copy of your repo.<br>Read what came back. Keep the best fix.</p></div>
+<div data-lockup="#17a0df" class="sign-off"></div>
+<script src="../kit.js"></script>
+<script>
+// A git graph drawn as a race track: one line splits in three and comes back as one.
+const { W, H, kind } = K, tall = kind === "tall";
+const mid = tall ? 850 : 610, gap = tall ? 170 : 150, wide = tall ? 118 : 104;
+const x0 = tall ? 130 : 640, x1 = tall ? 1230 : 1560;
+const lanes = [["#e2703a", -1, "S2", tall ? 610 : 1110], ["#17a0df", 0, "T1", tall ? 790 : 1310], ["#2f9e63", 1, "R3", tall ? 480 : 980]];
+const track = (k) => `M-60 ${mid} H${x0} C${x0 + 70} ${mid} ${x0 + 60} ${mid + k * gap} ${x0 + 150} ${mid + k * gap} H${x1 + 60}`;
+let s = '<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#14181b" flood-opacity=".28"/></filter><filter id="lift" filterUnits="userSpaceOnUse" x="-80" y="0" width="1800" height="1400"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#6b5424" flood-opacity=".28"/></filter></defs>';
+s += [lanes[0], lanes[2], lanes[1]].map(([c, k]) => `<g filter="url(#lift)"><path d="${track(k)}" fill="none" stroke="${c}" stroke-width="${wide}"/></g><path d="${track(k)}" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="3" stroke-dasharray="26 22"/>`).join("");
+const bugX = tall ? 92 : 420;
+s += `<g filter="url(#sh)"><circle cx="${bugX}" cy="${mid}" r="37" fill="#14181b"/><circle cx="${bugX}" cy="${mid}" r="14" fill="#ff8a4c"/></g>`;
+const fx = tall ? 930 : 1470;
+for (let r = 0; r < 26; r += 1) { for (let c = 0; c < 3; c += 1) { const y = mid - gap - wide / 2 + r * 18; if (y < mid + gap + wide / 2 - 4) { s += `<rect x="${fx + c * 18}" y="${y}" width="18" height="18" fill="${(r + c) % 2 ? "#14181b" : "#fffefb"}"/>`; } } }
+const size = tall ? 214 : 196;
+s += lanes.map(([, k, id, x]) => `<path d="M${x - size * .95} ${mid + k * gap - 22} h-64 M${x - size * .8} ${mid + k * gap + 4} h-100 M${x - size * .95} ${mid + k * gap + 30} h-50" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/><image href="${K.animal(id)}" x="${x - size / 2}" y="${mid + k * gap + wide / 2 - size * .93}" width="${size}" height="${size}" filter="url(#sh)"/>`).join("");
+const el = document.getElementById("t"); el.setAttribute("viewBox", `0 0 ${W} ${H}`); el.innerHTML = s;
+</script>

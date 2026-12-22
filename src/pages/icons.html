@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../kit.css"><link rel="stylesheet" href="../ui.css">
+<style>
+  .three { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); } .p { position: relative; overflow: hidden; } .p img { position: absolute; width: 440px; left: 50%; transform: translateX(-50%); top: 300px; filter: drop-shadow(0 26px 34px rgba(3,20,32,.4)); }
+  .p1 { background: linear-gradient(#d9f2fd, #8fd3f3); } .p2 { background: linear-gradient(#5cc0ee, #1784bc); } .p3 { background: linear-gradient(#0a2333, #05090d); }
+  .p b { position: absolute; left: 0; right: 0; bottom: 58px; text-align: center; font: 400 46px/1 var(--serif); letter-spacing: -.02em; } .p1 b { color: #07344e; }
+  .p h2 { position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 104px; } .p1 h2 { color: #07344e; }
+  .tall .three { grid-template-columns: 1fr; } .tall .p img { left: auto; right: 90px; transform: none; top: 40px; width: 370px; } .tall .p b { left: 84px; right: auto; bottom: 70px; } .tall .p h2 { text-align: left; left: 80px; top: 110px; font-size: 128px; }
+</style>
+<div class="three"><div class="p p1"><h2>Day.</h2><img src="../assets/icons/app-1024.png"><b>Sky</b></div><div class="p p2"><h2>Dusk.</h2><img src="../assets/icons/ceruden-deep-preview.webp"><b>Deep</b></div><div class="p p3"><h2>3 a.m.</h2><img src="../assets/icons/ceruden-night-preview.webp"><b>Night</b></div></div><div class="grain"></div>
+<script src="../kit.js"></script>
